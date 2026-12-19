@@ -1,0 +1,291 @@
+{
+  "geode": "4.0.0",
+  "gd": {
+    "win": "*",
+    "mac": "*",
+    "android": "*",
+    "ios": "*"
+  },
+  "id": "yourname.ai-level-builder",
+  "name": "AI Level Builder",
+  "version": "v1.0.0",
+  "developer": "YourName",
+  "description": "Press ; in the editor, describe a level or give ideas, and an AI builds it for you. Also includes edge auto-decorate.",
+  "settings": {
+    "title-ai": {
+      "type": "title",
+      "name": "AI connection"
+    },
+    "provider": {
+      "name": "Provider",
+      "description": "<cy>anthropic</c> = Claude API. <cy>openai-compatible</c> = OpenAI, OpenRouter, local servers, etc.",
+      "type": "string",
+      "default": "anthropic",
+      "one-of": [
+        "anthropic",
+        "openai-compatible"
+      ]
+    },
+    "api-key": {
+      "name": "API key",
+      "description": "Your own API key. Stored in plain text in your GD save folder - never share your settings files. Using it costs money on your account.",
+      "type": "string",
+      "default": ""
+    },
+    "model": {
+      "name": "Model",
+      "description": "Model name, e.g. <cy>claude-sonnet-5-5</c> or <cy>gpt-4o</c>.",
+      "type": "string",
+      "default": "claude-sonnet-5-5"
+    },
+    "base-url": {
+      "name": "Base URL (optional)",
+      "description": "Leave blank for the official API. For OpenRouter use <cy>https://openrouter.ai/api/v1</c>.",
+      "type": "string",
+      "default": ""
+    },
+    "max-tokens": {
+      "name": "Max response tokens",
+      "type": "int",
+      "default": 8000,
+      "min": 1000,
+      "max": 32000,
+      "control": {
+        "input": true,
+        "slider": true
+      }
+    },
+    "temperature": {
+      "name": "Creativity",
+      "description": "Higher = wilder, lower = safer.",
+      "type": "float",
+      "default": 0.9,
+      "min": 0.0,
+      "max": 1.0,
+      "control": {
+        "input": true,
+        "slider": true
+      }
+    },
+    "title-build": {
+      "type": "title",
+      "name": "Level building"
+    },
+    "mode": {
+      "name": "Mode",
+      "description": "<cy>build new level</c> = AI makes a whole level from your idea. <cy>decorate existing layout</c> = AI only adds deco around what you already built (never touches your gameplay objects; needs Deco object IDs).",
+      "type": "string",
+      "default": "build new level",
+      "one-of": [
+        "build new level",
+        "decorate existing layout"
+      ]
+    },
+    "decorate-scope": {
+      "name": "Decorate scope",
+      "description": "Decorate mode: only your selected objects, or the whole level.",
+      "type": "string",
+      "default": "whole level",
+      "one-of": [
+        "whole level",
+        "selected objects"
+      ]
+    },
+    "detail": {
+      "name": "Detail (object count)",
+      "description": "Roughly how many objects the AI should place in total. Slider or type it.",
+      "type": "int",
+      "default": 150,
+      "min": 10,
+      "max": 2000,
+      "control": {
+        "input": true,
+        "slider": true
+      }
+    },
+    "chunk-size": {
+      "name": "Objects per request",
+      "description": "Big builds are split into sections, each its own AI request. Smaller = more reliable, bigger = fewer requests.",
+      "type": "int",
+      "default": 200,
+      "min": 30,
+      "max": 600,
+      "control": {
+        "input": true,
+        "slider": true
+      }
+    },
+    "section-width": {
+      "name": "Section width (blocks)",
+      "description": "How many blocks wide each section is.",
+      "type": "int",
+      "default": 40,
+      "min": 15,
+      "max": 120,
+      "control": {
+        "input": true,
+        "slider": true
+      }
+    },
+    "gameplay": {
+      "name": "Content",
+      "type": "string",
+      "default": "gameplay + deco",
+      "one-of": [
+        "gameplay + deco",
+        "gameplay only",
+        "decoration only"
+      ]
+    },
+    "difficulty": {
+      "name": "Difficulty",
+      "type": "string",
+      "default": "medium",
+      "one-of": [
+        "easy",
+        "medium",
+        "hard",
+        "extreme"
+      ]
+    },
+    "style": {
+      "name": "Visual style",
+      "type": "string",
+      "default": "auto",
+      "one-of": [
+        "auto",
+        "clean minimal",
+        "neon",
+        "dark spooky",
+        "nature",
+        "space",
+        "cyberpunk",
+        "retro",
+        "chaotic"
+      ]
+    },
+    "deco-percent": {
+      "name": "Deco share (%)",
+      "description": "How much of the object budget should be decoration.",
+      "type": "int",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "control": {
+        "input": true,
+        "slider": true
+      }
+    },
+    "extra-instructions": {
+      "name": "Extra instructions",
+      "description": "Always sent to the AI, e.g. 'use lots of symmetry' or 'never use orbs'.",
+      "type": "string",
+      "default": ""
+    },
+    "custom-ids": {
+      "name": "Extra allowed object IDs",
+      "description": "Comma-separated IDs the AI may also use (your favorite objects).",
+      "type": "string",
+      "default": ""
+    },
+    "deco-ids": {
+      "name": "Deco object IDs",
+      "description": "Comma-separated NON-SOLID deco IDs. Used by the AI <cy>and</c> by the Deco button. Needed for 'decoration only'.",
+      "type": "string",
+      "default": ""
+    },
+    "blocked-ids": {
+      "name": "Blocked object IDs",
+      "type": "string",
+      "default": ""
+    },
+    "strict-ids": {
+      "name": "Strict IDs",
+      "description": "Only allow the built-in palette + your lists. Turn off to let the AI try any ID (it may invent wrong ones).",
+      "type": "bool",
+      "default": true
+    },
+    "place-at": {
+      "name": "Place at",
+      "type": "string",
+      "default": "left of screen",
+      "one-of": [
+        "left of screen",
+        "level start"
+      ]
+    },
+    "select-after": {
+      "name": "Select placed objects",
+      "description": "Selects everything the AI placed so you can move or delete it in one go.",
+      "type": "bool",
+      "default": true
+    },
+    "debug-log": {
+      "name": "Log raw AI output",
+      "type": "bool",
+      "default": false
+    },
+    "title-deco": {
+      "type": "title",
+      "name": "Deco button (edge auto-decorate)"
+    },
+    "chance": {
+      "name": "Chance per edge",
+      "type": "float",
+      "default": 0.6,
+      "min": 0.0,
+      "max": 1.0,
+      "control": {
+        "slider": true
+      }
+    },
+    "top": {
+      "name": "Top edges",
+      "type": "bool",
+      "default": true
+    },
+    "bottom": {
+      "name": "Bottom edges",
+      "type": "bool",
+      "default": false
+    },
+    "left": {
+      "name": "Left edges",
+      "type": "bool",
+      "default": false
+    },
+    "right": {
+      "name": "Right edges",
+      "type": "bool",
+      "default": false
+    },
+    "min-scale": {
+      "name": "Min scale",
+      "type": "float",
+      "default": 0.6,
+      "min": 0.1,
+      "max": 3.0
+    },
+    "max-scale": {
+      "name": "Max scale",
+      "type": "float",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 3.0
+    },
+    "jitter": {
+      "name": "Position jitter",
+      "type": "float",
+      "default": 8.0,
+      "min": 0.0,
+      "max": 15.0
+    },
+    "edge-offset": {
+      "name": "Edge offset",
+      "type": "float",
+      "default": 0.0,
+      "min": -15.0,
+      "max": 15.0
+    }
+  }
+}
